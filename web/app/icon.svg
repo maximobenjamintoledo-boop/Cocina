@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t d">
+  <title id="t">Cocina para todos</title>
+  <desc id="d">Logo provisorio: una olla de la que salen cuatro hilos de vapor, uno por cada forma de comer.</desc>
+  <g transform="translate(0 0)">
+    <g fill="none" stroke-width="7" stroke-linecap="round">
+      <path d="M38 48C32 40 44 33 38 22" stroke="#553A91"/>
+      <path d="M55 48C49 40 61 33 55 22" stroke="#2B7A30"/>
+      <path d="M72 48C66 40 78 33 72 22" stroke="#00695C"/>
+      <path d="M89 48C83 40 95 33 89 22" stroke="#1D5FA6"/>
+    </g>
+    <rect x="8" y="72" width="16" height="9" rx="4.5" fill="#9A3412"/>
+    <rect x="104" y="72" width="16" height="9" rx="4.5" fill="#9A3412"/>
+    <rect x="20" y="54" width="88" height="11" rx="5.5" fill="#9A3412"/>
+    <path d="M24 65H104V84a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20Z" fill="#C2461C"/>
+    <path d="M35 76v7a10 10 0 0 0 6 9" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
