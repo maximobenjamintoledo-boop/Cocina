@@ -1,0 +1,54 @@
+:root {
+  /* Marca */
+  --cpt-tomate: #C2461C;
+  --cpt-tomate-oscuro: #9A3412;
+  --cpt-tomate-claro: #FCE6DC;
+  --cpt-azafran: #F4B23A;
+  --cpt-azafran-claro: #FDF1D6;
+
+  /* Neutros */
+  --cpt-cacao: #2B1D14;
+  --cpt-cacao-suave: #5E4A3B;
+  --cpt-borde-campo: #8A7461;
+  --cpt-borde: #E4D6C2;
+  --cpt-lino: #F5EBDD;
+  --cpt-crema: #FFF9F1;
+  --cpt-blanco: #FFFFFF;
+
+  /* Etiquetas dietéticas: texto, fondo y borde (usar siempre con ícono y texto) */
+  --cpt-celiaco: #553A91;
+  --cpt-celiaco-fondo: #F1EBFB;
+  --cpt-celiaco-borde: #B6A2DE;
+  --cpt-vegetariana: #2B7A30;
+  --cpt-vegetariana-fondo: #E8F5E6;
+  --cpt-vegetariana-borde: #9BCB97;
+  --cpt-vegana: #00695C;
+  --cpt-vegana-fondo: #DFF3EF;
+  --cpt-vegana-borde: #86CBC0;
+  --cpt-fitness: #1D5FA6;
+  --cpt-fitness-fondo: #E5EFFB;
+  --cpt-fitness-borde: #9BBFE8;
+
+  /* Estados y avisos */
+  --cpt-aviso: #7A4600;
+  --cpt-aviso-fondo: #FFF3DC;
+  --cpt-aviso-borde: #E6A23C;
+  --cpt-error: #A8211A;
+  --cpt-error-fondo: #FDECEA;
+  --cpt-error-borde: #E89A96;
+  --cpt-exito: #1F6B2C;
+  --cpt-exito-fondo: #E6F4E8;
+  --cpt-exito-borde: #8FCB98;
+  --cpt-info: #4A3B30;
+  --cpt-info-fondo: #F5EBDD;
+  --cpt-info-borde: #D9C7AE;
+
+  /* Roles (usar estos en los componentes) */
+  --cpt-fondo: var(--cpt-crema);
+  --cpt-superficie: var(--cpt-blanco);
+  --cpt-texto: var(--cpt-cacao);
+  --cpt-primario: var(--cpt-tomate);
+  --cpt-primario-hover: var(--cpt-tomate-oscuro);
+  --cpt-sobre-primario: #FFFFFF;
+  --cpt-foco: var(--cpt-cacao);
+}

@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* App: Identidad/colores.css */
+  --color-tomate: #c2461c;
+  --color-tomate-oscuro: #9a3412;
+  --color-tomate-claro: #fce6dc;
+  --color-azafran: #f4b23a;
+  --color-cacao: #2b1d14;
+  --color-cacao-suave: #5e4a3b;
+  --color-borde-campo: #8a7461;
+  --color-borde: #e4d6c2;
+  --color-lino: #f5ebdd;
+  --color-crema: #fff9f1;
+  --color-oliva: #55704a;
+  --color-oliva-claro: #e8efe5;
+
+  --color-celiaco: #553a91;
+  --color-celiaco-fondo: #f1ebfb;
+  --color-vegetariana: #2b7a30;
+  --color-vegetariana-fondo: #e8f5e6;
+  --color-vegana: #00695c;
+  --color-vegana-fondo: #dff3ef;
+  --color-fitness: #1d5fa6;
+  --color-fitness-fondo: #e5effb;
+  --color-aviso: #7a4600;
+  --color-aviso-fondo: #fff3dc;
+  --color-aviso-borde: #e6a23c;
+  --color-error: #a8211a;
+  --color-error-fondo: #fdecea;
+
+  /* Inicio de sesión: Material/inicio_sesion.html */
+  --color-surface: #f9f9f8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f4f3;
+  --color-surface-container: #eeeeed;
+  --color-surface-container-high: #e8e8e7;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #3c4a42;
+  --color-outline: #6c7a71;
+  --color-outline-variant: #bbcabf;
+  --color-primary: #006c49;
+  --color-primary-container: #10b981;
+  --color-primary-fixed: #6ffbbe;
+  --color-on-primary-fixed: #002113;
+  --color-secondary: #9d4300;
+  --color-secondary-container: #fd761a;
+  --color-secondary-fixed: #ffdbca;
+  --color-on-secondary-fixed: #341100;
+}
+
+@layer base {
+  body {
+    @apply min-w-[320px] bg-crema font-sans text-cacao antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cacao);
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

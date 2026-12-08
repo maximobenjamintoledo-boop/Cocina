@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocina para todos – Paleta provisoria</title>
+<style>
+:root {
+  /* Marca */
+  --cpt-tomate: #C2461C;
+  --cpt-tomate-oscuro: #9A3412;
+  --cpt-tomate-claro: #FCE6DC;
+  --cpt-azafran: #F4B23A;
+  --cpt-azafran-claro: #FDF1D6;
+
+  /* Neutros */
+  --cpt-cacao: #2B1D14;
+  --cpt-cacao-suave: #5E4A3B;
+  --cpt-borde-campo: #8A7461;
+  --cpt-borde: #E4D6C2;
+  --cpt-lino: #F5EBDD;
+  --cpt-crema: #FFF9F1;
+  --cpt-blanco: #FFFFFF;
+
+  /* Etiquetas dietéticas: texto, fondo y borde (usar siempre con ícono y texto) */
+  --cpt-celiaco: #553A91;
+  --cpt-celiaco-fondo: #F1EBFB;
+  --cpt-celiaco-borde: #B6A2DE;
+  --cpt-vegetariana: #2B7A30;
+  --cpt-vegetariana-fondo: #E8F5E6;
+  --cpt-vegetariana-borde: #9BCB97;
+  --cpt-vegana: #00695C;
+  --cpt-vegana-fondo: #DFF3EF;
+  --cpt-vegana-borde: #86CBC0;
+  --cpt-fitness: #1D5FA6;
+  --cpt-fitness-fondo: #E5EFFB;
+  --cpt-fitness-borde: #9BBFE8;
+
+  /* Estados y avisos */
+  --cpt-aviso: #7A4600;
+  --cpt-aviso-fondo: #FFF3DC;
+  --cpt-aviso-borde: #E6A23C;
+  --cpt-error: #A8211A;
+  --cpt-error-fondo: #FDECEA;
+  --cpt-error-borde: #E89A96;
+  --cpt-exito: #1F6B2C;
+  --cpt-exito-fondo: #E6F4E8;
+  --cpt-exito-borde: #8FCB98;
+  --cpt-info: #4A3B30;
+  --cpt-info-fondo: #F5EBDD;
+  --cpt-info-borde: #D9C7AE;
+
+  /* Roles (usar estos en los componentes) */
+  --cpt-fondo: var(--cpt-crema);
+  --cpt-superficie: var(--cpt-blanco);
+  --cpt-texto: var(--cpt-cacao);
+  --cpt-primario: var(--cpt-tomate);
+  --cpt-primario-hover: var(--cpt-tomate-oscuro);
+  --cpt-sobre-primario: #FFFFFF;
+  --cpt-foco: var(--cpt-cacao);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cpt-fondo); color: var(--cpt-texto);
+  font: 16px/1.5 Nunito, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-bottom: 20px;
+  border-bottom: 2px solid var(--cpt-borde); }
+header svg { width: 260px; max-width: 100%; height: auto; }
+header p { margin: 0; color: var(--cpt-cacao-suave); max-width: 46ch; }
+h1 { font-size: 1.25rem; margin: 0 0 4px; }
+h2 { font-size: 1.35rem; margin: 40px 0 6px; }
+h3 { margin: 0; font-size: 1.1rem; }
+.lead { margin: 0 0 16px; color: var(--cpt-cacao-suave); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.sw { background: var(--cpt-blanco); border: 1px solid var(--cpt-borde); border-radius: 12px; overflow: hidden; }
+.sw-color { height: 84px; display: flex; align-items: flex-end; padding: 8px 12px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+.sw-info { padding: 10px 12px 12px; }
+.sw-info code { display: block; font-size: .78rem; color: var(--cpt-cacao-suave); margin: 2px 0 6px; }
+.sw-info p { margin: 0; font-size: .85rem; color: var(--cpt-cacao-suave); }
+.ic { flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 9px; border: 1px solid;
+  border-radius: 999px; font-weight: 700; font-size: .875rem; }
+.panel { background: var(--cpt-blanco); border: 1px solid var(--cpt-borde); border-radius: 14px; padding: 18px; }
+.panel ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.panel li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.panel li > span:last-child { color: var(--cpt-cacao-suave); font-size: .9rem; }
+.alerts { display: grid; gap: 10px; }
+.alert { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border: 1px solid;
+  border-left-width: 5px; border-radius: 10px; font-size: .95rem; }
+.alert .ic { margin-top: 3px; }
+.stage { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.card { background: var(--cpt-blanco); border: 1px solid var(--cpt-borde); border-radius: 16px; overflow: hidden; }
+.card-img { height: 150px; display: grid; place-items: center; position: relative; font-weight: 700;
+  color: var(--cpt-tomate-oscuro); background: linear-gradient(135deg, var(--cpt-azafran-claro), var(--cpt-tomate-claro)); }
+.kcal { position: absolute; top: 12px; right: 12px; background: var(--cpt-azafran); color: var(--cpt-cacao);
+  font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 999px; }
+.card-body { padding: 16px; display: grid; gap: 10px; }
+.muted { margin: 0; color: var(--cpt-cacao-suave); }
+.small { font-size: .85rem; }
+.inline { display: inline-block; vertical-align: -2px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.btn { font: inherit; font-weight: 800; padding: 9px 16px; border-radius: 10px; border: 2px solid var(--cpt-primario);
+  cursor: pointer; }
+.btn:focus-visible { outline: 3px solid var(--cpt-foco); outline-offset: 2px; }
+.btn-p { background: var(--cpt-primario); color: var(--cpt-sobre-primario); }
+.btn-p:hover { background: var(--cpt-primario-hover); border-color: var(--cpt-primario-hover); }
+.btn-s { background: var(--cpt-blanco); color: var(--cpt-tomate-oscuro); }
+.btn-s:hover { background: var(--cpt-tomate-claro); }
+.field { display: grid; gap: 6px; margin-top: 14px; }
+.field label { font-weight: 700; }
+.field input { font: inherit; padding: 9px 12px; border: 2px solid var(--cpt-borde-campo); border-radius: 10px;
+  background: var(--cpt-blanco); color: var(--cpt-texto); }
+.field input:focus-visible { outline: 3px solid var(--cpt-foco); outline-offset: 2px; }
+.rules { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.panel .rules li { display: list-item; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--cpt-borde); border-radius: 12px; background: var(--cpt-blanco); }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; min-width: 720px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--cpt-borde); }
+th { background: var(--cpt-lino); }
+tr:last-child td { border-bottom: 0; }
+.aa { display: inline-block; min-width: 38px; text-align: center; font-weight: 800; padding: 1px 8px;
+  border-radius: 6px; border: 1px solid var(--cpt-borde); }
+.ok { color: var(--cpt-exito); font-weight: 800; }
+.no { color: var(--cpt-error); font-weight: 800; }
+@media (max-width: 720px) { .stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 128" width="350" height="128" role="img" aria-labelledby="lt ld">
+  <title id="lt">Cocina para todos</title>
+  <desc id="ld">Logo provisorio: una olla de la que salen cuatro hilos de vapor, uno por cada forma de comer.</desc>
+  <g transform="translate(0 0)">
+    <g fill="none" stroke-width="7" stroke-linecap="round">
+      <path d="M38 48C32 40 44 33 38 22" stroke="#553A91"/>
+      <path d="M55 48C49 40 61 33 55 22" stroke="#2B7A30"/>
+      <path d="M72 48C66 40 78 33 72 22" stroke="#00695C"/>
+      <path d="M89 48C83 40 95 33 89 22" stroke="#1D5FA6"/>
+    </g>
+    <rect x="8" y="72" width="16" height="9" rx="4.5" fill="#9A3412"/>
+    <rect x="104" y="72" width="16" height="9" rx="4.5" fill="#9A3412"/>
+    <rect x="20" y="54" width="88" height="11" rx="5.5" fill="#9A3412"/>
+    <path d="M24 65H104V84a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20Z" fill="#C2461C"/>
+    <path d="M35 76v7a10 10 0 0 0 6 9" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="142" y="68" font-family="Nunito, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="800" fill="#2B1D14">Cocina</text>
+  <text x="144" y="102" font-family="Nunito, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="700" fill="#C2461C" letter-spacing=".5">para todos</text>
+</svg>
+
+    <div>
+      <h1>Paleta y logo provisorios</h1>
+      <p>Pensados desde los requerimientos del proyecto: etiquetas dietéticas con texto e ícono, avisos de seguridad
+      para celíacos, calorías orientativas y accesibilidad AA. Provisorios, para validar con el equipo.</p>
+    </div>
+  </header>
+
+  <h2>Marca</h2>
+  <p class="lead">Cálidos y apetitosos. Los colores fríos quedan reservados para las dietas, así las etiquetas se destacan.</p>
+  <div class="grid"><div class="sw"><div class="sw-color" style="background:#C2461C;color:#FFFFFF"><span>#C2461C</span></div><div class="sw-info"><strong>Tomate</strong><code>--cpt-tomate</code><p>Color principal: botones, enlaces y acentos de marca.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#9A3412;color:#FFFFFF"><span>#9A3412</span></div><div class="sw-info"><strong>Tomate oscuro</strong><code>--cpt-tomate-oscuro</code><p>Hover y pulsado; texto sobre tomate claro.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#FCE6DC;color:#2B1D14"><span>#FCE6DC</span></div><div class="sw-info"><strong>Tomate claro</strong><code>--cpt-tomate-claro</code><p>Fondos suaves y elemento seleccionado.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#F4B23A;color:#2B1D14"><span>#F4B23A</span></div><div class="sw-info"><strong>Azafrán</strong><code>--cpt-azafran</code><p>Acento decorativo (insignias, resaltes). Texto encima: siempre cacao.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#FDF1D6;color:#2B1D14"><span>#FDF1D6</span></div><div class="sw-info"><strong>Azafrán claro</strong><code>--cpt-azafran-claro</code><p>Fondos destacados.</p></div></div></div>
+
+  <h2>Neutros</h2>
+  <p class="lead">Base cálida en lugar de gris, para que las fotos de comida se vean más apetitosas.</p>
+  <div class="grid"><div class="sw"><div class="sw-color" style="background:#2B1D14;color:#FFFFFF"><span>#2B1D14</span></div><div class="sw-info"><strong>Cacao</strong><code>--cpt-cacao</code><p>Texto principal y superficies oscuras.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#5E4A3B;color:#FFFFFF"><span>#5E4A3B</span></div><div class="sw-info"><strong>Cacao suave</strong><code>--cpt-cacao-suave</code><p>Texto secundario.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#8A7461;color:#FFFFFF"><span>#8A7461</span></div><div class="sw-info"><strong>Borde de campo</strong><code>--cpt-borde-campo</code><p>Bordes de buscador, campos y controles.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#E4D6C2;color:#2B1D14"><span>#E4D6C2</span></div><div class="sw-info"><strong>Borde</strong><code>--cpt-borde</code><p>Divisores y bordes decorativos.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#F5EBDD;color:#2B1D14"><span>#F5EBDD</span></div><div class="sw-info"><strong>Lino</strong><code>--cpt-lino</code><p>Paneles y superficies alternas.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#FFF9F1;color:#2B1D14"><span>#FFF9F1</span></div><div class="sw-info"><strong>Crema</strong><code>--cpt-crema</code><p>Fondo general de la página.</p></div></div>
+<div class="sw"><div class="sw-color" style="background:#FFFFFF;color:#2B1D14"><span>#FFFFFF</span></div><div class="sw-info"><strong>Blanco</strong><code>--cpt-blanco</code><p>Tarjetas y campos de texto.</p></div></div></div>
+
+  <h2>Etiquetas dietéticas</h2>
+  <p class="lead">Siempre ícono + texto + color, nunca solo color (RNF-USA-01). Mismo estilo en tarjeta y detalle.</p>
+  <div class="panel">
+    <div class="chips"><span class="chip" style="color:#553A91;background:#F1EBFB;border-color:#B6A2DE"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V5"/><path d="M8 6.5C6.3 6.5 5.2 5.4 5.2 3.8 6.9 3.8 8 4.9 8 6.5z"/><path d="M8 6.5C9.7 6.5 10.8 5.4 10.8 3.8 9.1 3.8 8 4.9 8 6.5z"/><path d="M8 10C6.3 10 5.2 8.9 5.2 7.3 6.9 7.3 8 8.4 8 10z"/><path d="M8 10C9.7 10 10.8 8.9 10.8 7.3 9.1 7.3 8 8.4 8 10z"/><path d="M2.5 13.5l11-11"/></svg>Apto celíacos</span><span class="chip" style="color:#2B7A30;background:#E8F5E6;border-color:#9BCB97"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13C3 7.5 6.5 3.5 13 3c0 6-3.5 10-10 10z"/><path d="M3 13l6-6"/></svg>Vegetariana</span><span class="chip" style="color:#00695C;background:#DFF3EF;border-color:#86CBC0"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V8.5"/><path d="M8 8.5C8 5.7 6.2 4 3 4c0 2.9 1.8 4.5 5 4.5z"/><path d="M8 9.5c0-2.4 1.6-4 5-4 0 2.9-1.9 4-5 4z"/></svg>Vegana</span><span class="chip" style="color:#1D5FA6;background:#E5EFFB;border-color:#9BBFE8"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z"/></svg>Fitness</span></div>
+    <ul><li><span class="chip" style="color:#553A91;background:#F1EBFB;border-color:#B6A2DE"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V5"/><path d="M8 6.5C6.3 6.5 5.2 5.4 5.2 3.8 6.9 3.8 8 4.9 8 6.5z"/><path d="M8 6.5C9.7 6.5 10.8 5.4 10.8 3.8 9.1 3.8 8 4.9 8 6.5z"/><path d="M8 10C6.3 10 5.2 8.9 5.2 7.3 6.9 7.3 8 8.4 8 10z"/><path d="M8 10C9.7 10 10.8 8.9 10.8 7.3 9.1 7.3 8 8.4 8 10z"/><path d="M2.5 13.5l11-11"/></svg>Apto celíacos</span><span>Violeta reservado: ningún otro elemento de la app lo usa, así la etiqueta crítica no se confunde.</span></li>
+<li><span class="chip" style="color:#2B7A30;background:#E8F5E6;border-color:#9BCB97"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13C3 7.5 6.5 3.5 13 3c0 6-3.5 10-10 10z"/><path d="M3 13l6-6"/></svg>Vegetariana</span><span>Verde hoja.</span></li>
+<li><span class="chip" style="color:#00695C;background:#DFF3EF;border-color:#86CBC0"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V8.5"/><path d="M8 8.5C8 5.7 6.2 4 3 4c0 2.9 1.8 4.5 5 4.5z"/><path d="M8 9.5c0-2.4 1.6-4 5-4 0 2.9-1.9 4-5 4z"/></svg>Vegana</span><span>Verde azulado: familia de la vegetariana, porque toda vegana es vegetariana.</span></li>
+<li><span class="chip" style="color:#1D5FA6;background:#E5EFFB;border-color:#9BBFE8"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z"/></svg>Fitness</span><span>Azul.</span></li></ul>
+  </div>
+
+  <h2>Avisos y estados</h2>
+  <p class="lead">Cada aviso lleva ícono y barra lateral. La advertencia de “Sin TACC” y la de contaminación cruzada
+  usan el aviso ámbar, visible sin abrir otras pantallas (RNF-USA-02).</p>
+  <div class="alerts"><div class="alert" role="note" style="color:#7A4600;background:#FFF3DC;border-color:#E6A23C"><svg class="ic" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2L14.5 13.5h-13z"/><path d="M8 6.5v3.2"/><path d="M8 11.7v.1"/></svg><div><strong>Advertencia.</strong> Verificar que el envase indique Sin TACC.</div></div>
+<div class="alert" role="note" style="color:#A8211A;background:#FDECEA;border-color:#E89A96"><svg class="ic" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4"/></svg><div><strong>Error.</strong> No pudimos generar el Excel. Probá de nuevo: tu lista sigue guardada.</div></div>
+<div class="alert" role="note" style="color:#1F6B2C;background:#E6F4E8;border-color:#8FCB98"><svg class="ic" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M5.3 8.2l1.8 1.8 3.6-3.8"/></svg><div><strong>Éxito.</strong> Lista exportada a Excel.</div></div>
+<div class="alert" role="note" style="color:#4A3B30;background:#F5EBDD;border-color:#D9C7AE"><svg class="ic" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v4"/><path d="M8 4.9v.1"/></svg><div><strong>Información.</strong> Los valores son orientativos y no reemplazan la consulta con un profesional de la salud.</div></div></div>
+
+  <h2>En contexto</h2>
+  <p class="lead">Tarjeta de receta, botones y campo de búsqueda con los colores propuestos.</p>
+  <div class="stage">
+    
+<article class="card">
+  <div class="card-img"><span class="kcal">420 kcal</span><span>Foto de la receta</span></div>
+  <div class="card-body">
+    <h3>Pizza con verduras</h3>
+    <div class="chips"><span class="chip" style="color:#553A91;background:#F1EBFB;border-color:#B6A2DE"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V5"/><path d="M8 6.5C6.3 6.5 5.2 5.4 5.2 3.8 6.9 3.8 8 4.9 8 6.5z"/><path d="M8 6.5C9.7 6.5 10.8 5.4 10.8 3.8 9.1 3.8 8 4.9 8 6.5z"/><path d="M8 10C6.3 10 5.2 8.9 5.2 7.3 6.9 7.3 8 8.4 8 10z"/><path d="M8 10C9.7 10 10.8 8.9 10.8 7.3 9.1 7.3 8 8.4 8 10z"/><path d="M2.5 13.5l11-11"/></svg>Apto celíacos</span><span class="chip" style="color:#2B7A30;background:#E8F5E6;border-color:#9BCB97"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13C3 7.5 6.5 3.5 13 3c0 6-3.5 10-10 10z"/><path d="M3 13l6-6"/></svg>Vegetariana</span></div>
+    <p class="muted">por porción · rinde 4 porciones</p>
+    <div class="alert" role="note" style="color:#7A4600;background:#FFF3DC;border-color:#E6A23C"><svg class="ic" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2L14.5 13.5h-13z"/><path d="M8 6.5v3.2"/><path d="M8 11.7v.1"/></svg><div><strong>Advertencia.</strong> Verificar que el envase indique Sin TACC. Evitar la contaminación cruzada.</div></div>
+    <p class="muted small"><span class="inline"><svg class="ic" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v4"/><path d="M8 4.9v.1"/></svg></span> Valores orientativos: no reemplazan la consulta con un profesional de la salud.</p>
+    <div class="btns"><button class="btn btn-p">Ver receta</button><button class="btn btn-s">Agregar a la lista</button></div>
+  </div>
+</article>
+    <div class="panel">
+      <h3>Buscador y botones</h3>
+      <div class="field"><label for="q">Buscar recetas</label>
+        <input id="q" type="search" placeholder="Por ejemplo: pizza sin gluten"></div>
+      <div class="btns" style="margin-top:14px"><button class="btn btn-p">Buscar</button>
+        <button class="btn btn-s">Quitar filtros</button></div>
+      <p class="muted small" style="margin-top:14px">Tabulá hasta un botón o el campo para ver el anillo de foco.</p>
+    </div>
+  </div>
+
+  <h2>Reglas de uso</h2>
+  <div class="panel"><ol class="rules">
+    <li>Las etiquetas dietéticas siempre llevan ícono y texto; el color solo refuerza.</li>
+    <li>El violeta es exclusivo de “Apto celíacos”: es la etiqueta más crítica y no debe confundirse con ninguna otra.</li>
+    <li>Cálidos para la marca, fríos para las dietas. No usar verde, azul ni violeta como decoración.</li>
+    <li>El azafrán es decorativo; todo texto que vaya sobre azafrán es cacao.</li>
+    <li>Las etiquetas y avisos usan el par texto + fondo definido; no combinar colores de pares distintos.</li>
+    <li>Ante la duda sobre gluten se muestra el aviso ámbar y no la etiqueta violeta (RNF-CON-06).</li>
+  </ol></div>
+
+  <h2>Contraste (WCAG 2.1 AA)</h2>
+  <p class="lead">Texto normal: mínimo 4.5 : 1. Bordes de campos y anillo de foco: mínimo 3 : 1 (RNF-USA-03).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Combinación</th><th>Muestra</th><th>Colores</th><th>Relación</th><th>Requisito</th><th>Resultado</th></tr></thead>
+    <tbody><tr><td>Texto principal (cacao) sobre crema</td><td><span class="aa" style="color:#2B1D14;background:#FFF9F1">Aa</span></td><td>#2B1D14 sobre #FFF9F1</td><td>15.58 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Texto principal (cacao) sobre blanco</td><td><span class="aa" style="color:#2B1D14;background:#FFFFFF">Aa</span></td><td>#2B1D14 sobre #FFFFFF</td><td>16.30 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Texto principal (cacao) sobre lino</td><td><span class="aa" style="color:#2B1D14;background:#F5EBDD">Aa</span></td><td>#2B1D14 sobre #F5EBDD</td><td>13.82 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Texto secundario (cacao suave) sobre crema</td><td><span class="aa" style="color:#5E4A3B;background:#FFF9F1">Aa</span></td><td>#5E4A3B sobre #FFF9F1</td><td>7.97 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Texto secundario (cacao suave) sobre blanco</td><td><span class="aa" style="color:#5E4A3B;background:#FFFFFF">Aa</span></td><td>#5E4A3B sobre #FFFFFF</td><td>8.34 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Texto secundario (cacao suave) sobre lino</td><td><span class="aa" style="color:#5E4A3B;background:#F5EBDD">Aa</span></td><td>#5E4A3B sobre #F5EBDD</td><td>7.07 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Botón principal: blanco sobre tomate</td><td><span class="aa" style="color:#FFFFFF;background:#C2461C">Aa</span></td><td>#FFFFFF sobre #C2461C</td><td>5.02 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Botón principal en hover: blanco sobre tomate oscuro</td><td><span class="aa" style="color:#FFFFFF;background:#9A3412">Aa</span></td><td>#FFFFFF sobre #9A3412</td><td>7.31 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Enlace: tomate sobre crema</td><td><span class="aa" style="color:#C2461C;background:#FFF9F1">Aa</span></td><td>#C2461C sobre #FFF9F1</td><td>4.79 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Enlace: tomate sobre blanco</td><td><span class="aa" style="color:#C2461C;background:#FFFFFF">Aa</span></td><td>#C2461C sobre #FFFFFF</td><td>5.02 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Tomate oscuro sobre tomate claro</td><td><span class="aa" style="color:#9A3412;background:#FCE6DC">Aa</span></td><td>#9A3412 sobre #FCE6DC</td><td>6.09 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Tomate oscuro sobre blanco</td><td><span class="aa" style="color:#9A3412;background:#FFFFFF">Aa</span></td><td>#9A3412 sobre #FFFFFF</td><td>7.31 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Insignia de calorías: cacao sobre azafrán</td><td><span class="aa" style="color:#2B1D14;background:#F4B23A">Aa</span></td><td>#2B1D14 sobre #F4B23A</td><td>8.75 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Borde de campo sobre crema (no texto)</td><td><span class="aa" style="color:#8A7461;background:#FFF9F1">Aa</span></td><td>#8A7461 sobre #FFF9F1</td><td>4.22 : 1</td><td>mín. 3</td><td class="ok">Cumple</td></tr>
+<tr><td>Borde de campo sobre blanco (no texto)</td><td><span class="aa" style="color:#8A7461;background:#FFFFFF">Aa</span></td><td>#8A7461 sobre #FFFFFF</td><td>4.42 : 1</td><td>mín. 3</td><td class="ok">Cumple</td></tr>
+<tr><td>Anillo de foco sobre crema (no texto)</td><td><span class="aa" style="color:#2B1D14;background:#FFF9F1">Aa</span></td><td>#2B1D14 sobre #FFF9F1</td><td>15.58 : 1</td><td>mín. 3</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Apto celíacos: texto sobre su fondo</td><td><span class="aa" style="color:#553A91;background:#F1EBFB">Aa</span></td><td>#553A91 sobre #F1EBFB</td><td>7.51 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Apto celíacos: texto sobre blanco</td><td><span class="aa" style="color:#553A91;background:#FFFFFF">Aa</span></td><td>#553A91 sobre #FFFFFF</td><td>8.75 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Vegetariana: texto sobre su fondo</td><td><span class="aa" style="color:#2B7A30;background:#E8F5E6">Aa</span></td><td>#2B7A30 sobre #E8F5E6</td><td>4.74 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Vegetariana: texto sobre blanco</td><td><span class="aa" style="color:#2B7A30;background:#FFFFFF">Aa</span></td><td>#2B7A30 sobre #FFFFFF</td><td>5.34 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Vegana: texto sobre su fondo</td><td><span class="aa" style="color:#00695C;background:#DFF3EF">Aa</span></td><td>#00695C sobre #DFF3EF</td><td>5.73 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Vegana: texto sobre blanco</td><td><span class="aa" style="color:#00695C;background:#FFFFFF">Aa</span></td><td>#00695C sobre #FFFFFF</td><td>6.61 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Fitness: texto sobre su fondo</td><td><span class="aa" style="color:#1D5FA6;background:#E5EFFB">Aa</span></td><td>#1D5FA6 sobre #E5EFFB</td><td>5.58 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Etiqueta Fitness: texto sobre blanco</td><td><span class="aa" style="color:#1D5FA6;background:#FFFFFF">Aa</span></td><td>#1D5FA6 sobre #FFFFFF</td><td>6.48 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Advertencia: texto sobre su fondo</td><td><span class="aa" style="color:#7A4600;background:#FFF3DC">Aa</span></td><td>#7A4600 sobre #FFF3DC</td><td>7.07 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Advertencia: texto sobre blanco</td><td><span class="aa" style="color:#7A4600;background:#FFFFFF">Aa</span></td><td>#7A4600 sobre #FFFFFF</td><td>7.77 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Error: texto sobre su fondo</td><td><span class="aa" style="color:#A8211A;background:#FDECEA">Aa</span></td><td>#A8211A sobre #FDECEA</td><td>6.34 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Error: texto sobre blanco</td><td><span class="aa" style="color:#A8211A;background:#FFFFFF">Aa</span></td><td>#A8211A sobre #FFFFFF</td><td>7.25 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Éxito: texto sobre su fondo</td><td><span class="aa" style="color:#1F6B2C;background:#E6F4E8">Aa</span></td><td>#1F6B2C sobre #E6F4E8</td><td>5.78 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Éxito: texto sobre blanco</td><td><span class="aa" style="color:#1F6B2C;background:#FFFFFF">Aa</span></td><td>#1F6B2C sobre #FFFFFF</td><td>6.57 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Información: texto sobre su fondo</td><td><span class="aa" style="color:#4A3B30;background:#F5EBDD">Aa</span></td><td>#4A3B30 sobre #F5EBDD</td><td>9.09 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr>
+<tr><td>Aviso Información: texto sobre blanco</td><td><span class="aa" style="color:#4A3B30;background:#FFFFFF">Aa</span></td><td>#4A3B30 sobre #FFFFFF</td><td>10.72 : 1</td><td>mín. 4.5</td><td class="ok">Cumple</td></tr></tbody>
+  </table></div>
+</main>
+</body>
+</html>
